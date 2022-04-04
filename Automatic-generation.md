@@ -35,12 +35,16 @@ Let's say we are trying to compute the entropy for the word *next* in this confi
 For each letter of *NEXT*, there are few things that can happen. We could decide to end the vertical word right after, or make it start right before, or not end it yet:
 ![entropy-1](https://user-images.githubusercontent.com/7451806/161616339-5833f543-61cb-414c-984a-0de90ddbdfe8.gif)
 
-So, depending on the situation, we are either looking for a word ending by *EN*, or starting *EN*, or containing *EN*. I think we need a data structure storing for each pair of letter and for each index within a word, which words in the dictionnary exist.
+So, depending on the situation, we are either looking for a word ending by *EN*, or starting *EN*, or containing *EN*. I think we need a data structure storing for each pair of letter and for each index within a word, which words in the dictionary exist.
 
 ![data-struct](https://user-images.githubusercontent.com/7451806/161622640-3d03f030-4282-4841-8925-f6480a9da30c.png)
 
-Or even store the words by length. Like PAIR => INDEX => LENGTH => LIST
+Or even store the words by length. Like this
 
-So let's say we can get quickly all the words which contains a certain a pair of letter at a certain position, we can compute for each letter of *NEXT* the amount of words which could fit, with the pairs: *EN, VE, IX,OT*. Sum all that up and define pick the highest score. Right ?  
+![data-struc-2](https://user-images.githubusercontent.com/7451806/161625390-351a5c33-9772-47eb-a52c-33b7968e3aec.png)
 
- 
+Then, while computing the score of a candidate, like the word *NEXT*, I could iterate through all the letters and find how many words could fit in the veritcal direction. 
+
+![entropy-2](https://user-images.githubusercontent.com/7451806/161626514-b5033fdc-baa8-4326-b9ca-f06c7d4d9399.gif)
+
+It seems like a good start. It does not seem as good though as *3Blue1Brown*'s distribution. He bakes everything beforehand for each possible, and then can use it fast. If I want to get a similar chart with the entropy of each  possible pattern he could encounter along the game. Which is already huge. Here we need to compute something not exhaustive, less accurate, but still good enough. But what ? 
