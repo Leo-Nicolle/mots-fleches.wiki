@@ -1,7 +1,9 @@
 
 # Goal
 
- Being able to generate a complete, valid grid automatically. It should use a provided dictionary and generate a valid grid. 
+ Being able to generate a complete, valid grid automatically. It should use a provided dictionary and create a dense grid. By dense I mean without any square that is not a definition, nor a letter from a word. Like this:
+
+![Screenshot from 2022-04-04 23-01-20](https://user-images.githubusercontent.com/7451806/161631756-ba354a2e-d696-4674-9bd7-6dce9465cec2.png)
 
 # Approach 
  
@@ -43,8 +45,21 @@ Or even store the words by length. Like this
 
 ![data-struc-2](https://user-images.githubusercontent.com/7451806/161625390-351a5c33-9772-47eb-a52c-33b7968e3aec.png)
 
-Then, while computing the score of a candidate, like the word *NEXT*, I could iterate through all the letters and find how many words could fit in the veritcal direction. 
+Then, while computing the score of a candidate, like the word *NEXT*, I could iterate through all the letters and find how many words could fit in the vertical direction. 
 
 ![entropy-2](https://user-images.githubusercontent.com/7451806/161626514-b5033fdc-baa8-4326-b9ca-f06c7d4d9399.gif)
 
 It seems like a good start. It does not seem as good though as *3Blue1Brown*'s distribution. He bakes everything beforehand for each possible, and then can use it fast. If I want to get a similar chart with the entropy of each  possible pattern he could encounter along the game. Which is already huge. Here we need to compute something not exhaustive, less accurate, but still good enough. But what ? 
+
+### Second thought about how to add a new word
+
+Let's say we start with our *PREVIOUS* word. We'll iterate through all the letters and find the best pairing letters. Then we could find the words which maximises the number of best letters: 
+
+ 
+![search-2](https://user-images.githubusercontent.com/7451806/161635255-31f80236-36ee-444a-b77d-deac7eed2f16.gif)
+
+
+
+### Solver
+
+Once we have a way to compute a score for each candidate, what should we use ? Backtracking ? Energy minimising algos ? 
