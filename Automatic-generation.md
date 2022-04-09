@@ -62,4 +62,9 @@ Let's say we start with our *PREVIOUS* word. We'll iterate through all the lette
 
 ### Solver
 
-Once we have a way to compute a score for each candidate, what should we use ? Backtracking ? Energy minimising algos ? 
+Once we have a way to compute a score for each candidate, what should we use ? Backtracking ? Energy minimising algos ?
+
+what about something like this ? I could iterate through all the letters of my new word, and find the best letters for each position. 
+Then I can find among them which words match the best 
+![find-words-slow](https://user-images.githubusercontent.com/7451806/162574194-54e3110c-4a3f-4a28-8a71-96ae829d4002.gif)
+
