@@ -68,3 +68,23 @@ what about something like this ? I could iterate through all the letters of my n
 Then I can find among them which words match the best 
 ![find-words-slow](https://user-images.githubusercontent.com/7451806/162574194-54e3110c-4a3f-4a28-8a71-96ae829d4002.gif)
 
+
+## Documentation of the current implementation
+
+Everything starts from the `getBestLetter` function, which gives the most probable letter in the dictionary for a position in the grid: 
+
+![getbestletters](https://user-images.githubusercontent.com/7451806/174128553-aadef30a-475d-4395-8250-44168eb4b71b.png)
+
+
+Now if for each cell we can compute how many words would fit in the best case, then we should fill up the cells with the less candidate words first. And assign them the best letter we could find: 
+```javascript
+// find the cell we should treat next
+const {cell, bestLetters, candidatesPerLetter} = cells.map(cell => {
+  const {bestLetters, candidatesPerLetter} = getBestLetter(cell)
+  return {bestLetters, candidatesPerLetter, cell}
+})
+.sort(sortByLessCandidates)
+
+// assign it the best letter
+grid[cell.y][cell.x] = bestLetters[0]
+```
