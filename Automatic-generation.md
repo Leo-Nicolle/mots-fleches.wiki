@@ -73,7 +73,7 @@ Then I can find among them which words match the best
 
 Everything starts from the `getBestLetter` function, which gives the most probable letter in the dictionary for a position in the grid: 
 
-![getbestletters](https://user-images.githubusercontent.com/7451806/174128553-aadef30a-475d-4395-8250-44168eb4b71b.png)
+![getbestletters](https://user-images.githubusercontent.com/7451806/174130140-8818a2b0-0b97-4312-b5fb-45aad113a0b4.png)
 
 
 Now if for each cell we can compute how many words would fit in the best case, then we should fill up the cells with the less candidate words first. And assign them the best letter we could find: 
